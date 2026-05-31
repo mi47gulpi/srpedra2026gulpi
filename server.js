@@ -45,6 +45,7 @@ wss.on('connection', (ws) => {
     console.log(`[WS] type=${msg.type}`);
 
     if (msg.type === 'NEW_ORDER') {
+      msg.order.id = Date.now();
       orders.unshift(msg.order);
       broadcast({ type: 'NEW_ORDER', order: msg.order }, ws);
     }
